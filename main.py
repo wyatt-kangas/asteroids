@@ -14,15 +14,19 @@ def main():
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     dt = 0
     while True:
+        # log
         log_state()
+        # take in inputs
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+        player.update(dt)
+        # render screen
         screen.fill("black")
         player.draw(screen)
         pygame.display.flip()
-        # ignore Ruff for now:
-        dt = clock.tick(60) / 1000  # noqa: F841
+        # reset the loop
+        dt = clock.tick(60) / 1000
 
 
 if __name__ == "__main__":
