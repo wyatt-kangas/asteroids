@@ -3,10 +3,13 @@ import pygame
 
 # Base class for game objects
 class CircleShape(pygame.sprite.Sprite):
+    position: pygame.Vector2
+    radius: float
+
     def __init__(self, x, y, radius):
         # we will be using this later
         if hasattr(self, "containers"):
-            super().__init__(self.containers)
+            super().__init__(self.containers)  # type: ignore
         else:
             super().__init__()
 

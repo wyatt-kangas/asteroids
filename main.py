@@ -1,5 +1,5 @@
 import pygame
-from constants import *
+from constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_state
 from player import Player
 
@@ -21,7 +21,8 @@ def main():
         screen.fill("black")
         player.draw(screen)
         pygame.display.flip()
-        dt = clock.tick(60) / 1000
+        # ignore Ruff for now:
+        dt = clock.tick(60) / 1000  # noqa: F841
 
 
 if __name__ == "__main__":
