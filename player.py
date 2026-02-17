@@ -1,11 +1,11 @@
 import pygame
 from circleshape import CircleShape
 from constants import (
+    BULLET_SPEED,
     LINE_WIDTH,
+    PLAYER_ACCELERATION,
     PLAYER_RADIUS,
     PLAYER_SHOOT_COOLDOWN_SECONDS,
-    PLAYER_SHOOT_SPEED,
-    PLAYER_SPEED,
     PLAYER_TURN_SPEED,
 )
 from shot import Shot
@@ -32,20 +32,22 @@ class Player(CircleShape):
     def rotate(self, dt):
         self.rotation += PLAYER_TURN_SPEED * dt
 
-    def move(self, dt):
-        unit_vector = pygame.Vector2(0, 1)
-        rotated_vector = unit_vector.rotate(self.rotation)
-        rotated_with_speed_vector = rotated_vector * PLAYER_SPEED * dt
-        self.position += rotated_with_speed_vector
+    def thrust(self, dt):
+        forward = pygame.Vector2(0, 1).rotate(self.rotation)
+        self.velocity += forward * PLAYER_ACCELERATION * dt
 
     def shoot(self):
         new_shot = Shot(self.position.x, self.position.y)
-        shoot_velocity = pygame.Vector2(0, 1).rotate(self.rotation) * PLAYER_SHOOT_SPEED
+        shoot_velocity = pygame.Vector2(0, 1).rotate(self.rotation) * BULLET_SPEED
         new_shot.velocity = shoot_velocity
 
     def update(self, dt):
         self.wraparound()
         self.cooldown -= dt
+        self.position += self.velocity * dt
+        # add drag
+        self.velocity *= 0.99
+
         keys = pygame.key.get_pressed()
 
         if keys[pygame.K_a]:
@@ -53,9 +55,7 @@ class Player(CircleShape):
         if keys[pygame.K_d]:
             self.rotate(dt)
         if keys[pygame.K_w]:
-            self.move(dt)
-        if keys[pygame.K_s]:
-            self.move(-dt)
+            self.thrust(dt)
         if keys[pygame.K_SPACE]:
             if self.cooldown <= 0:
                 self.shoot()
