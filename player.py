@@ -44,6 +44,7 @@ class Player(CircleShape):
         new_shot.velocity = shoot_velocity
 
     def update(self, dt):
+        self.wraparound()
         self.cooldown -= dt
         keys = pygame.key.get_pressed()
 
